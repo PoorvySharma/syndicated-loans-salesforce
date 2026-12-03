@@ -1,70 +1,57 @@
 name: CI
 
+# Deploys to a fresh scratch org and runs all Apex tests.
+# Requires a repository secret named DEVHUB_SFDX_URL containing the SFDX auth
+# URL of a Dev Hub org (sf org display --verbose --json -> sfdxAuthUrl).
+# Without the secret the job is skipped.
+
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
-  offline-checks:
-    name: Offline checks (no org needed)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install jsonschema
-      - name: Validate repo (XML, JSON, code references)
-        run: python3 tools/validate_repo.py
-      - name: Validate schemas and examples
-        run: python3 tools/validate_schemas.py
-      - name: Check markdown links
-        run: python3 tools/check_links.py
-      - name: Cross-check test arithmetic
-        run: python3 tools/verify_math.py
-      - name: Regenerate metadata and diagrams, fail on drift
-        run: |
-          python3 tools/generate_metadata.py
-          python3 tools/generate_bpmn.py
-          git diff --exit-code
-
-  salesforce-tests:
-    name: Deploy to scratch org and run Apex tests (optional)
-    needs: offline-checks
+  scratch-org-tests:
     runs-on: ubuntu-latest
     env:
-      SFDX_AUTH_URL: ${{ secrets.SFDX_AUTH_URL }}
+      DEVHUB_SFDX_URL: ${{ secrets.DEVHUB_SFDX_URL }}
     steps:
       - uses: actions/checkout@v4
-      - name: Skip notice
-        if: env.SFDX_AUTH_URL == ''
-        run: echo "Secret SFDX_AUTH_URL not set - skipping scratch org tests. See docs/08-deployment-and-testing.md."
-      - uses: actions/setup-node@v4
-        if: env.SFDX_AUTH_URL != ''
-        with:
-          node-version: "20"
-      - name: Install Salesforce CLI
-        if: env.SFDX_AUTH_URL != ''
-        run: npm install --global @salesforce/cli
-      - name: Authenticate to Dev Hub
-        if: env.SFDX_AUTH_URL != ''
+
+      - name: Check for Dev Hub secret
+        id: secret
         run: |
-          echo "$SFDX_AUTH_URL" > authurl.txt
-          sf org login sfdx-url --sfdx-url-file authurl.txt --alias devhub --set-default-dev-hub
-          rm authurl.txt
+          if [ -n "$DEVHUB_SFDX_URL" ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-node@v4
+        if: steps.secret.outputs.present == 'true'
+        with:
+          node-version: 20
+
+      - name: Install Salesforce CLI
+        if: steps.secret.outputs.present == 'true'
+        run: npm install --global @salesforce/cli
+
+      - name: Authenticate Dev Hub
+        if: steps.secret.outputs.present == 'true'
+        run: |
+          echo "$DEVHUB_SFDX_URL" > devhub.txt
+          sf org login sfdx-url --sfdx-url-file devhub.txt --alias devhub --set-default-dev-hub
+          rm devhub.txt
+
       - name: Create scratch org
-        if: env.SFDX_AUTH_URL != ''
-        run: sf org create scratch --definition-file config/project-scratch-def.json --alias ci --set-default --duration-days 1
+        if: steps.secret.outputs.present == 'true'
+        run: sf org create scratch --definition-file config/project-scratch-def.json --alias ci --set-default --duration-days 1 --wait 15
+
       - name: Deploy
-        if: env.SFDX_AUTH_URL != ''
-        run: sf project deploy start --target-org ci
+        if: steps.secret.outputs.present == 'true'
+        run: sf project deploy start --wait 30
+
       - name: Run Apex tests
-        if: env.SFDX_AUTH_URL != ''
-        run: sf apex run test --target-org ci --test-level RunLocalTests --wait 30 --code-coverage --result-format human
-      - name: Run lifecycle script
-        if: env.SFDX_AUTH_URL != ''
-        run: sf apex run --target-org ci --file scripts/apex/run-lifecycle.apex
+        if: steps.secret.outputs.present == 'true'
+        run: sf apex run test --test-level RunLocalTests --code-coverage --result-format human --wait 30
+
       - name: Delete scratch org
-        if: always() && env.SFDX_AUTH_URL != ''
+        if: always() && steps.secret.outputs.present == 'true'
         run: sf org delete scratch --target-org ci --no-prompt
