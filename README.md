@@ -5,11 +5,12 @@ An open-source reference implementation of the **end-to-end syndicated loan proc
 [![CI](https://github.com/OWNER/syndicated-loans-salesforce/actions/workflows/ci.yml/badge.svg)](https://github.com/PoorvySharma/syndicated-loans-salesforce/actions/workflows/ci.yml)
 License: [Apache-2.0](LICENSE)
 
-> Replace `OWNER` in the badge URL with your GitHub user or organisation.
+
 
 ## What it covers
 
 ```mermaid
+%%{init: {'theme': 'light'}}%%
 flowchart LR
   A[Mandate and structuring] --> B[Bookbuilding: invite and soft commit]
   B --> C[Allocation with KYC and pro-rata cut-back]
