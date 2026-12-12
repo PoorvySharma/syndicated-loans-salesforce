@@ -10,7 +10,7 @@ The architecture is documented with the [C4 model](https://c4model.com): four zo
 | Dynamic | How do the parts collaborate for a drawdown? | [2.4](#24-dynamic-view--drawdown-request) |
 | Deployment | Where does it run? | [2.5](#25-deployment-view) |
 
-> Scope note: external systems (payment rails, rate source, KYC provider, document vault) are drawn because the design has explicit integration points for them. In v0.1 they are **not implemented**; the project proves the core lifecycle inside Salesforce. See [09-roadmap-and-limitations.md](09-roadmap-and-limitations.md).
+> Scope notes: external systems (payment rails, rate source, KYC provider, document vault) are drawn because the design has explicit integration points for them. In v0.1 they are **not implemented**; the project proves the core lifecycle inside Salesforce. See [09-roadmap-and-limitations.md](09-roadmap-and-limitations.md).
 
 ## 2.1 Level 1 — System context
 

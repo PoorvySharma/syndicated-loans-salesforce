@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve this project.
+Thanks for helping improve this project!
 
 ## Ground rules
 
