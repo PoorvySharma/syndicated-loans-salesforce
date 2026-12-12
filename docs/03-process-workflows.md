@@ -10,7 +10,7 @@ All three artefacts are generated from one definition in [`tools/generate_bpmn.p
 
 Legend: white rounded box = manual task; blue rounded box = automated by this project; diamond = exclusive gateway; dashed arrow = loop back; green circle = start; red circle = end.
 
-## 3.1 Origination, bookbuilding and allocation
+## 3.1 Origination, book building and allocation
 
 ![Origination](bpmn/01-origination-and-allocation.svg)
 

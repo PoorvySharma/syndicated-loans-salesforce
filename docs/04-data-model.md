@@ -37,7 +37,7 @@ erDiagram
 
 `MD` = Master-Detail. Full field-level diagrams: [`schemas/erd.md`](../schemas/erd.md).
 
-## Design decisions worth knowing
+## Design decision worth knowing
 
 1. **Hierarchy Deal → Facility → Commitment/Drawdown uses Master-Detail.** This gives cascade delete, inherited sharing and native roll-up summaries (Total Commitment, Drawn, Pending, Allocated) without code. Depth never exceeds Salesforce's limit of three levels. See [ADR-003](adr/ADR-003-master-detail-hierarchy.md).
 2. **Institutions are `Account` records with a role multi-select**, not separate Borrower/Lender objects. See [ADR-002](adr/ADR-002-account-for-institutions.md).

@@ -29,7 +29,7 @@ sf org assign permset --name Syndication_Admin
 
 Lifecycle actions are deliberately separate from data entry. A user can have Create/Edit on records without `Syndication_Operate`; the Apex services run with sharing but are only reachable through entry points that check the permission. The REST endpoint returns **403** without it.
 
-## Compliance gating (KYC and sanctions)
+## Compliance gating (KYC and sanction)
 
 `KycGuard` is the single eligibility check. An institution is eligible only if it has **both**
 

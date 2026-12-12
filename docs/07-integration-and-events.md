@@ -35,7 +35,7 @@ Machine-readable contract: [`schemas/events/loan-event.schema.json`](../schemas/
 
 Publishing uses *publish after commit* semantics, so subscribers never see an event for a transaction that rolled back.
 
-## 7.2 Inbound: REST API
+## 7.2 Inbound:REST API
 
 Base path: `/services/apexrest/syndication/v1/`. Authenticate with any Salesforce OAuth flow; the calling user needs the **Syndication Operator** (or Admin) permission set. All calls are `POST` with a JSON body and return JSON.
 
