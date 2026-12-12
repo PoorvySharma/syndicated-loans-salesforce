@@ -34,6 +34,6 @@ What **you** should do on first use: deploy to a scratch org and run `sf apex ru
 - **v0.3** compounded RFR interest, break costs, voting classes and defaulting lenders, Experience Cloud portal
 - **v0.4** unlocked-package / 2GP packaging, optional namespace, richer Flow/approval templates
 
-## Contributing
+## Contributing 
 
 See [CONTRIBUTING.md](../CONTRIBUTING.md). Changes to the model go in `schemas/data-model.json`; never hand-edit generated files.

@@ -1,4 +1,4 @@
-# 5. Business rules catalogue
+# 5. Business rule catalogue
 
 Each rule has an ID, a plain-language statement, where it is enforced and the test that proves it. Use the IDs in pull requests and tickets.
 

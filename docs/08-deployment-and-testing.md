@@ -56,7 +56,7 @@ sf apex run --file scripts/apex/run-lifecycle.apex
 
 The script builds a deal, allocates, closes, draws down, fixes a rate, pays and distributes interest, then prints a reconciliation to the debug log.
 
-## Offline checks (no org needed)
+## Offline check (no org needed)
 
 ```bash
 python3 tools/validate_repo.py     # XML/JSON well-formed; every field referenced in code exists in the model
